@@ -66,21 +66,34 @@ if (isValid)
     Console.WriteLine("Commission is :" + OriginalCommission);
 
 //return rate + penalty (T4)
+     // ReturnedProductsValue / GrossMonthlySalesRevenue * 100;
 
-    decimal ReturnRate = ReturnedProductsValue / GrossMonthlySalesRevenue * 100;
+    decimal ReturnRate = 0.0m;
     decimal Deducation = 0.0m;
     decimal FinalCommission = OriginalCommission;
-    if (ReturnRate > 10)
-    {
-        Deducation = OriginalCommission * 0.50m;
-        FinalCommission = OriginalCommission - Deducation;
-        Console.WriteLine("Final commission after deduction is :" + FinalCommission);
 
-    } else if ( ReturnRate == 10)
+    if (GrossMonthlySalesRevenue == 0)
     {
-        Deducation = 0.0m;
+        ReturnRate = 0.0m;
     }
-    
+        else
+        {
+            ReturnRate = ReturnedProductsValue / GrossMonthlySalesRevenue * 100m;
+        
+
+
+        if (ReturnRate > 10)
+            {
+                Deducation = OriginalCommission * 0.50m;
+                FinalCommission = OriginalCommission - Deducation;
+                Console.WriteLine("Final commission after deduction is :" + FinalCommission);
+
+            } else if ( ReturnRate == 10)
+                {
+                        Deducation = 0.0m;
+                }
+            
+        }
 //bonus + final compensation (T5)
 
 
