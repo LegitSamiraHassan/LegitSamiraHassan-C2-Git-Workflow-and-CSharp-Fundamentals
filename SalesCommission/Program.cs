@@ -46,30 +46,30 @@ if (isValid)
 //net sales (T1) << DONE >> · commission  (T3)
     decimal NetSales = GrossMonthlySalesRevenue - ReturnedProductsValue;
     decimal TargetAchievement = NetSales / MonthlySalesTarget * 100m;
-    decimal Rate = 0.0m;
+    decimal CommissionRate = 0.0m;
     
     if (TargetAchievement < 50)
     {
-        Rate = 0.0m;
+        CommissionRate = 0.0m;
     } else if ( TargetAchievement >= 50 && TargetAchievement < 100)
     {
-        Rate = 0.02m;
+        CommissionRate = 0.02m;
     } else if (TargetAchievement >= 100 && TargetAchievement < 150)
     {
-        Rate = 0.05m;
+        CommissionRate = 0.05m;
     } else if (TargetAchievement >= 150)
     {
-        Rate = 0.08m;
+        CommissionRate = 0.08m;
     }
 
-    decimal OriginalCommission = NetSales * Rate;
+    decimal OriginalCommission = NetSales * CommissionRate;
     Console.WriteLine("Commission is :" + OriginalCommission);
 
 //return rate + penalty (T4)
 
-    decimal ReturnRate = ReturnedProductsValue / GrossMonthlySalesRevenue * 100m;
+    decimal ReturnRate = ReturnedProductsValue / GrossMonthlySalesRevenue * 100;
     decimal Deducation = 0.0m;
-    decimal FinalCommission = 0.0m;
+    decimal FinalCommission = OriginalCommission;
     if (ReturnRate > 10)
     {
         Deducation = OriginalCommission * 0.50m;
@@ -95,6 +95,12 @@ Console.WriteLine("Returned Products Value :" + ReturnedProductsValue);
 Console.WriteLine("Net sales:" + NetSales);
 Console.WriteLine("Monthly Sales Target :" + MonthlySalesTarget);
 Console.WriteLine("TargetAchievement :" + TargetAchievement);
+Console.WriteLine(" Return Rate :" + ReturnRate + "%");
+Console.WriteLine("Commission Rate :" + CommissionRate * 100 + "%");
+Console.WriteLine("Original Commission :" + OriginalCommission);
+Console.WriteLine("Deduction :" + Deducation);
+Console.WriteLine("Final Commission :" + FinalCommission);
+
 
 
 } else
