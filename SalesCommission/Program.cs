@@ -16,8 +16,10 @@ if (isValid)
 {
    // ========== CALCULATIONS ==========
 
-   decimal NetSales = GrossMonthlySalesRevenue - ReturnedProductsValue;
-//net sales (T1) · commission (T3)
+//net sales (T1) << DONE >> · commission  (T3)
+    decimal NetSales = GrossMonthlySalesRevenue - ReturnedProductsValue;
+    decimal TargetAchievement = NetSales / MonthlySalesTarget * 100;
+    
 //return rate + penalty (T4)
 //bonus + final compensation (T5)
 
