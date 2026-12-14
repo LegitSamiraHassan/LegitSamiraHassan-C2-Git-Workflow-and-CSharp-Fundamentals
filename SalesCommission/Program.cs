@@ -12,6 +12,24 @@ decimal MonthlySalesTarget = 120000.00m;
 bool isValid = true;
 string errorMessage = "";
 
+if (BasicMonthlySalary < 0)
+{
+    isValid = false;
+    errorMessage = "Error: Basic salary cannot be negative.";
+} else if (GrossMonthlySalesRevenue < 0)
+{
+    isValid = false;
+    errorMessage = "Error: Gross sales cannot be negative.";
+} else if (ReturnedProductsValue < 0)
+{
+    isValid = false;
+    errorMessage = "Error: Returned products value cannot be negative.";
+} else if (ReturnedProductsValue > GrossMonthlySalesRevenue)
+{
+    isValid = false;
+    errorMessage = "Error: Returned products value cannot exceed gross sales.";
+}
+
 if (isValid)
 {
    // ========== CALCULATIONS ==========
