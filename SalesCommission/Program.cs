@@ -18,8 +18,25 @@ if (isValid)
 
 //net sales (T1) << DONE >> · commission  (T3)
     decimal NetSales = GrossMonthlySalesRevenue - ReturnedProductsValue;
-    decimal TargetAchievement = NetSales / MonthlySalesTarget * 100;
+    decimal TargetAchievement = NetSales / MonthlySalesTarget * 100m;
+    decimal Rate = 0.0m;
     
+    if (TargetAchievement < 50)
+    {
+        Rate = 0.0m;
+    } else if ( TargetAchievement >= 50 && TargetAchievement < 100)
+    {
+        Rate = 0.02m;
+    } else if (TargetAchievement >= 100 && TargetAchievement < 150)
+    {
+        Rate = 0.05m;
+    } else if (TargetAchievement >= 150)
+    {
+        Rate = 0.08m;
+    }
+
+    decimal OriginalCommission = NetSales * Rate;
+    Console.WriteLine("Commission is :" + OriginalCommission);
 //return rate + penalty (T4)
 //bonus + final compensation (T5)
 
