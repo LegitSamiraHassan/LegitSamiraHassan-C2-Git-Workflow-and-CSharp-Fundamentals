@@ -64,7 +64,23 @@ if (isValid)
 
     decimal OriginalCommission = NetSales * Rate;
     Console.WriteLine("Commission is :" + OriginalCommission);
+
 //return rate + penalty (T4)
+
+    decimal ReturnRate = ReturnedProductsValue / GrossMonthlySalesRevenue * 100m;
+    decimal Deducation = 0.0m;
+    decimal FinalCommission = 0.0m;
+    if (ReturnRate > 10)
+    {
+        Deducation = OriginalCommission * 0.50m;
+        FinalCommission = OriginalCommission - Deducation;
+        Console.WriteLine("Final commission after deduction is :" + FinalCommission);
+
+    } else if ( ReturnRate == 10)
+    {
+        Deducation = 0.0m;
+    }
+    
 //bonus + final compensation (T5)
 
 
