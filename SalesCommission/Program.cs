@@ -87,8 +87,9 @@ if (isValid)
 // ========== REPORT ==========
 //all the Console.WriteLine lines
 
-Console.WriteLine("Employee Name: " + EmployeeName);
-Console.WriteLine("Net Sales: " + NetSales + " EGP");
+Console.WriteLine("SALES REPORT");
+Console.WriteLine("Name :" + EmployeeName);
+Console.WriteLine("Basic Salary :" + BasicMonthlySalary);
 
 
 } else
