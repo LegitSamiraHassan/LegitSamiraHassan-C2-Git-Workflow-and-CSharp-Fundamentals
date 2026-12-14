@@ -28,6 +28,10 @@ if (BasicMonthlySalary < 0)
 {
     isValid = false;
     errorMessage = "Error: Returned products value cannot exceed gross sales.";
+} else if (MonthlySalesTarget < 0)
+{
+    isValid = false;
+    errorMessage = "Error: Monthly target must be greater than zero.";
 }
 
 if (isValid)
