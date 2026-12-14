@@ -90,6 +90,11 @@ if (isValid)
 Console.WriteLine("SALES REPORT");
 Console.WriteLine("Name :" + EmployeeName);
 Console.WriteLine("Basic Salary :" + BasicMonthlySalary);
+Console.WriteLine("Gross Sales :" + GrossMonthlySalesRevenue);
+Console.WriteLine("Returned Products Value :" + ReturnedProductsValue);
+Console.WriteLine("Net sales:" + NetSales);
+Console.WriteLine("Monthly Sales Target :" + MonthlySalesTarget);
+Console.WriteLine("TargetAchievement :" + TargetAchievement);
 
 
 } else
