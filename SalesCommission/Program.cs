@@ -107,7 +107,7 @@ decimal FinalCompensation = BasicMonthlySalary + FinalCommission + Bonus;
 // ========== REPORT ==========
 //all the Console.WriteLine lines
 
-Console.WriteLine("SALES REPORT");
+Console.WriteLine("SALES COMMISSION REPORT");
 Console.WriteLine("Name :" + EmployeeName);
 Console.WriteLine("Basic Salary :" + BasicMonthlySalary);
 Console.WriteLine("Gross Sales :" + GrossMonthlySalesRevenue);
