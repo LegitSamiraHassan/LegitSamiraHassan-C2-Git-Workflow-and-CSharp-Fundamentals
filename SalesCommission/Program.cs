@@ -63,8 +63,6 @@ if (isValid)
     }
 
     decimal OriginalCommission = NetSales * CommissionRate;
-    Console.WriteLine("Commission is :" + OriginalCommission);
-
 //return rate + penalty (T4)
      // ReturnedProductsValue / GrossMonthlySalesRevenue * 100;
 
@@ -125,22 +123,32 @@ if (TargetAchievement >= 150){
         Console.WriteLine(PerformanceStatus);
     }
 
+Console.WriteLine("==================================================");
+Console.WriteLine("MONTHLY SALES COMPENSATION REPORT");
+Console.WriteLine("==================================================");
 
-// Console.WriteLine("MONTHLY SALES COMPENSATION REPORT");
-// Console.WriteLine("Name :" + EmployeeName);
-// Console.WriteLine("Basic Salary :" + BasicMonthlySalary);
-// Console.WriteLine("Gross Sales :" + GrossMonthlySalesRevenue);
-// Console.WriteLine("Returned Products Value :" + ReturnedProductsValue);
-// Console.WriteLine("Net sales:" + NetSales);
-// Console.WriteLine("Monthly Sales Target :" + MonthlySalesTarget);
-// Console.WriteLine("TargetAchievement :" + TargetAchievement);
-// Console.WriteLine(" Return Rate :" + ReturnRate + "%");
-// Console.WriteLine("Commission Rate :" + CommissionRate * 100 + "%");
-// Console.WriteLine("Original Commission :" + OriginalCommission);
-// Console.WriteLine("Deduction :" + Deducation);
-// Console.WriteLine("Final Commission :" + FinalCommission);
-// Console.WriteLine("Bonus :" + Bonus);
-// Console.WriteLine("Final Compensation :" + FinalCompensation);
+Console.WriteLine("Name                :" + EmployeeName);
+Console.WriteLine("Basic Salary        :" + BasicMonthlySalary);
+Console.WriteLine("--------------------------------------------------");
+
+Console.WriteLine("Gross Sales         :" + GrossMonthlySalesRevenue);
+Console.WriteLine("Returned Products   :" + ReturnedProductsValue);
+Console.WriteLine("Net sales           :" + NetSales);
+Console.WriteLine("Monthly Target      :" + MonthlySalesTarget);
+Console.WriteLine("Target Achievement  :" + TargetAchievement + "%");
+Console.WriteLine("Return Rate         :" + ReturnRate.ToString("N2") + "%");
+Console.WriteLine("--------------------------------------------------");
+
+Console.WriteLine("Commission Rate     :" + CommissionRate * 100 + "%");
+Console.WriteLine("Original Commission :" + OriginalCommission);
+Console.WriteLine("Commission Deduction:" + Deducation);
+Console.WriteLine("Final Commission    :" + FinalCommission);
+Console.WriteLine("Performance Bonus   :" + Bonus);
+Console.WriteLine("--------------------------------------------------");
+
+Console.WriteLine("Final Compensation  :" + FinalCompensation);
+Console.WriteLine("Performance Status  :" + PerformanceStatus);
+
 
 } else
 {
