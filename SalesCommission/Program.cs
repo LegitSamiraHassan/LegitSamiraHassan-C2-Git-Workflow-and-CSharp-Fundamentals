@@ -99,7 +99,7 @@ if (isValid)
 
 if (TargetAchievement >= 150 && ReturnRate <= 5)
     {
-        Bonus = 2000.00m;
+        Bonus = 2000.00m; 
     }
 
 decimal FinalCompensation = BasicMonthlySalary + FinalCommission + Bonus;
