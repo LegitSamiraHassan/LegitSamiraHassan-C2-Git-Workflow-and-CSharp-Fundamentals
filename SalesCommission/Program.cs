@@ -95,7 +95,14 @@ if (isValid)
             
         }
 //bonus + final compensation (T5)
+ decimal Bonus = 0.0m;
 
+if (TargetAchievement >= 150 && ReturnRate <= 5)
+    {
+        Bonus = 2000.00m;
+    }
+
+decimal FinalCompensation = BasicMonthlySalary + FinalCommission + Bonus;
 
 // ========== REPORT ==========
 //all the Console.WriteLine lines
@@ -113,8 +120,8 @@ Console.WriteLine("Commission Rate :" + CommissionRate * 100 + "%");
 Console.WriteLine("Original Commission :" + OriginalCommission);
 Console.WriteLine("Deduction :" + Deducation);
 Console.WriteLine("Final Commission :" + FinalCommission);
-
-
+Console.WriteLine("Bonus :" + Bonus);
+Console.WriteLine("Final Compensation :" + FinalCompensation);
 
 } else
 {
