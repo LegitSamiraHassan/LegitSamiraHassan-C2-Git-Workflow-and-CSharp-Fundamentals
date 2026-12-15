@@ -107,6 +107,24 @@ decimal FinalCompensation = BasicMonthlySalary + FinalCommission + Bonus;
 // ========== REPORT ==========
 //all the Console.WriteLine lines
 
+string PerformanceStatus = "";
+if (TargetAchievement >= 150){
+    PerformanceStatus = "Outstanding.";
+    Console.WriteLine(PerformanceStatus);
+} else if (TargetAchievement >= 100 && TargetAchievement < 150)
+    {
+        PerformanceStatus = " Target Achieved.";
+        Console.WriteLine(PerformanceStatus);
+    } else if (TargetAchievement >= 50 && TargetAchievement < 100)
+    {
+        PerformanceStatus = " Below Target.";
+        Console.WriteLine(PerformanceStatus);
+    } else if (TargetAchievement < 50)
+    {
+        PerformanceStatus = "Needs Improvement.";
+        Console.WriteLine(PerformanceStatus);
+    }
+
 
 Console.WriteLine("MONTHLY SALES COMPENSATION REPORT");
 Console.WriteLine("Name :" + EmployeeName);
