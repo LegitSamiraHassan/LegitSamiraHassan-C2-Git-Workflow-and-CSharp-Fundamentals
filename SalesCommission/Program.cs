@@ -126,21 +126,21 @@ if (TargetAchievement >= 150){
     }
 
 
-Console.WriteLine("MONTHLY SALES COMPENSATION REPORT");
-Console.WriteLine("Name :" + EmployeeName);
-Console.WriteLine("Basic Salary :" + BasicMonthlySalary);
-Console.WriteLine("Gross Sales :" + GrossMonthlySalesRevenue);
-Console.WriteLine("Returned Products Value :" + ReturnedProductsValue);
-Console.WriteLine("Net sales:" + NetSales);
-Console.WriteLine("Monthly Sales Target :" + MonthlySalesTarget);
-Console.WriteLine("TargetAchievement :" + TargetAchievement);
-Console.WriteLine(" Return Rate :" + ReturnRate + "%");
-Console.WriteLine("Commission Rate :" + CommissionRate * 100 + "%");
-Console.WriteLine("Original Commission :" + OriginalCommission);
-Console.WriteLine("Deduction :" + Deducation);
-Console.WriteLine("Final Commission :" + FinalCommission);
-Console.WriteLine("Bonus :" + Bonus);
-Console.WriteLine("Final Compensation :" + FinalCompensation);
+// Console.WriteLine("MONTHLY SALES COMPENSATION REPORT");
+// Console.WriteLine("Name :" + EmployeeName);
+// Console.WriteLine("Basic Salary :" + BasicMonthlySalary);
+// Console.WriteLine("Gross Sales :" + GrossMonthlySalesRevenue);
+// Console.WriteLine("Returned Products Value :" + ReturnedProductsValue);
+// Console.WriteLine("Net sales:" + NetSales);
+// Console.WriteLine("Monthly Sales Target :" + MonthlySalesTarget);
+// Console.WriteLine("TargetAchievement :" + TargetAchievement);
+// Console.WriteLine(" Return Rate :" + ReturnRate + "%");
+// Console.WriteLine("Commission Rate :" + CommissionRate * 100 + "%");
+// Console.WriteLine("Original Commission :" + OriginalCommission);
+// Console.WriteLine("Deduction :" + Deducation);
+// Console.WriteLine("Final Commission :" + FinalCommission);
+// Console.WriteLine("Bonus :" + Bonus);
+// Console.WriteLine("Final Compensation :" + FinalCompensation);
 
 } else
 {
