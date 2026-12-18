@@ -1,159 +1,143 @@
 ﻿// ========== EMPLOYEE DATA ==========
 
 
-string EmployeeName = "Mona Adel";
-decimal BasicMonthlySalary = 8000.00m;
-decimal GrossMonthlySalesRevenue = 210000.00m;
-decimal ReturnedProductsValue = 6000.00m;
-decimal MonthlySalesTarget = 120000.00m;
+string  employeeName = "Mona Adel";
+decimal basicMonthlySalary = 8000.00m;
+decimal grossMonthlySalesRevenue = 210000.00m;
+decimal returnedProductsValue = 6000.00m;
+decimal monthlySalesTarget = 120000.00m;
 
 
 // ========== VALIDATION ==========
 string errorMessage = "";
 
 bool isValid = true;
-if (BasicMonthlySalary < 0)
+if (basicMonthlySalary < 0)
 {
     isValid = false;
     errorMessage = "Error: Basic salary cannot be negative.";
-    Console.WriteLine(errorMessage);
-} else if (GrossMonthlySalesRevenue < 0)
+} else if (grossMonthlySalesRevenue < 0)
 {
     isValid = false;
     errorMessage = "Error: Gross sales cannot be negative.";
-    Console.WriteLine(errorMessage);
-} else if (ReturnedProductsValue < 0)
+} else if (returnedProductsValue < 0)
 {
     isValid = false;
     errorMessage = "Error: Returned products value cannot be negative.";
-    Console.WriteLine(errorMessage);
-} else if (ReturnedProductsValue > GrossMonthlySalesRevenue)
+} else if (returnedProductsValue > grossMonthlySalesRevenue)
 {
     isValid = false;
     errorMessage = "Error: Returned products value cannot exceed gross sales.";
-    Console.WriteLine(errorMessage);
-} else if (MonthlySalesTarget < 0)
+} else if (monthlySalesTarget <= 0)
 {
     isValid = false;
     errorMessage = "Error: Monthly target must be greater than zero.";
-    Console.WriteLine(errorMessage);
 }
 
 if (isValid)
 {
    // ========== CALCULATIONS ==========
 
-//net sales (T1) << DONE >> · commission  (T3)
-    decimal NetSales = GrossMonthlySalesRevenue - ReturnedProductsValue;
-    decimal TargetAchievement = NetSales / MonthlySalesTarget * 100m;
-    decimal CommissionRate = 0.0m;
+    decimal netSales = grossMonthlySalesRevenue - returnedProductsValue;
+    decimal targetAchievement = netSales / monthlySalesTarget * 100m;
+    decimal commissionRate = 0.0m;
     
-    if (TargetAchievement < 50)
+    if (targetAchievement < 50)
     {
-        CommissionRate = 0.0m;
-    } else if ( TargetAchievement >= 50 && TargetAchievement < 100)
+        commissionRate = 0.0m;
+    } else if ( targetAchievement >= 50 && targetAchievement < 100)
     {
-        CommissionRate = 0.02m;
-    } else if (TargetAchievement >= 100 && TargetAchievement < 150)
+        commissionRate = 0.02m;
+    } else if (targetAchievement >= 100 && targetAchievement < 150)
     {
-        CommissionRate = 0.05m;
-    } else if (TargetAchievement >= 150)
+        commissionRate = 0.05m;
+    } else if (targetAchievement >= 150)
     {
-        CommissionRate = 0.08m;
+        commissionRate = 0.08m;
     }
 
-    decimal OriginalCommission = NetSales * CommissionRate;
-//return rate + penalty (T4)
-     // ReturnedProductsValue / GrossMonthlySalesRevenue * 100;
+    decimal originalCommission = netSales * commissionRate;
 
-    decimal ReturnRate = 0.0m;
-    decimal Deducation = 0.0m;
-    decimal FinalCommission = OriginalCommission;
+    decimal returnRate = 0.0m;
+    decimal deduction = 0.0m;
+    decimal finalCommission = originalCommission;
 
-    if (GrossMonthlySalesRevenue == 0)
+    if (grossMonthlySalesRevenue == 0)
     {
-        ReturnRate = 0.0m;
+        returnRate = 0.0m;
     }
         else
         {
-            ReturnRate = ReturnedProductsValue / GrossMonthlySalesRevenue * 100m;
+            returnRate = returnedProductsValue / grossMonthlySalesRevenue * 100m;
         
 
 
-        if (ReturnRate > 10)
+        if (returnRate > 10)
             {
-                Deducation = OriginalCommission * 0.50m;
-                FinalCommission = OriginalCommission - Deducation;
-                Console.WriteLine("Final commission after deduction is :" + FinalCommission);
-
-            } else if ( ReturnRate == 10)
+                deduction = originalCommission * 0.50m;
+                finalCommission = originalCommission - deduction;
+            } else if ( returnRate == 10)
                 {
-                        Deducation = 0.0m;
+                        deduction = 0.0m;
                 }
             
         }
-//bonus + final compensation (T5)
- decimal Bonus = 0.0m;
+ decimal bonus = 0.0m;
 
-if (TargetAchievement >= 150 && ReturnRate <= 5)
+if (targetAchievement >= 150 && returnRate <= 5)
     {
-        Bonus = 2000.00m; 
+        bonus = 2000.00m; 
     }
 
-decimal FinalCompensation = BasicMonthlySalary + FinalCommission + Bonus;
+decimal finalCompensation = basicMonthlySalary + finalCommission + bonus;
 
 // ========== REPORT ==========
-//all the Console.WriteLine lines
 
-string PerformanceStatus = "";
-if (TargetAchievement >= 150){
-    PerformanceStatus = "Outstanding.";
-    Console.WriteLine(PerformanceStatus);
-} else if (TargetAchievement >= 100 && TargetAchievement < 150)
+string performanceStatus = "";
+if (targetAchievement >= 150){
+    performanceStatus = "Outstanding.";
+    Console.WriteLine(performanceStatus);
+} else if (targetAchievement >= 100 && targetAchievement < 150)
     {
-        PerformanceStatus = " Target Achieved.";
-        Console.WriteLine(PerformanceStatus);
-    } else if (TargetAchievement >= 50 && TargetAchievement < 100)
+        performanceStatus = " Target Achieved.";
+    } else if (targetAchievement >= 50 && targetAchievement < 100)
     {
-        PerformanceStatus = " Below Target.";
-        Console.WriteLine(PerformanceStatus);
-    } else if (TargetAchievement < 50)
+        performanceStatus = " Below Target.";
+    } else if (targetAchievement < 50)
     {
-        PerformanceStatus = "Needs Improvement.";
-        Console.WriteLine(PerformanceStatus);
+        performanceStatus = "Needs Improvement.";
     }
 
 Console.WriteLine("==================================================");
 Console.WriteLine("MONTHLY SALES COMPENSATION REPORT");
 Console.WriteLine("==================================================");
 
-Console.WriteLine("Name                :" + EmployeeName);
-Console.WriteLine("Basic Salary        :" + BasicMonthlySalary);
+Console.WriteLine("Name                : " + employeeName);
+Console.WriteLine($"Basic Salary        :  {basicMonthlySalary:N2} +   EGP");
 Console.WriteLine("--------------------------------------------------");
 
-Console.WriteLine("Gross Sales         :" + GrossMonthlySalesRevenue);
-Console.WriteLine("Returned Products   :" + ReturnedProductsValue);
-Console.WriteLine("Net sales           :" + NetSales);
-Console.WriteLine("Monthly Target      :" + MonthlySalesTarget);
-Console.WriteLine("Target Achievement  :" + TargetAchievement + "%");
-Console.WriteLine("Return Rate         :" + ReturnRate.ToString("N2") + "%");
+Console.WriteLine($"Gross Sales         :  {grossMonthlySalesRevenue:N2}  EGP");
+Console.WriteLine($"Returned Products   :  {returnedProductsValue:N2}    EGP");
+Console.WriteLine($"Net sales           :  {netSales:N2}  EGP");
+Console.WriteLine($"Monthly Target      :  {monthlySalesTarget:N2}  EGP");
+Console.WriteLine($"Target Achievement  :  {targetAchievement:N2}%");
+Console.WriteLine($"Return Rate         :  {returnRate:N2}%");
 Console.WriteLine("--------------------------------------------------");
 
-Console.WriteLine("Commission Rate     :" + CommissionRate * 100 + "%");
-Console.WriteLine("Original Commission :" + OriginalCommission);
-Console.WriteLine("Commission Deduction:" + Deducation);
-Console.WriteLine("Final Commission    :" + FinalCommission);
-Console.WriteLine("Performance Bonus   :" + Bonus);
+Console.WriteLine($"Commission Rate     :  {commissionRate * 100:N2}%");
+Console.WriteLine($"Original Commission :  {originalCommission:N2}  EGP");
+Console.WriteLine($"Commission Deduction:  {deduction:N2}  EGP");
+Console.WriteLine($"Final Commission    :  {finalCommission:N2}  EGP");
+Console.WriteLine($"Performance Bonus   :  {bonus:N2}   EGP");
 Console.WriteLine("--------------------------------------------------");
 
-Console.WriteLine("Final Compensation  :" + FinalCompensation);
-Console.WriteLine("Performance Status  :" + PerformanceStatus);
+Console.WriteLine($"Final Compensation  :  {finalCompensation:N2}  EGP");
+Console.WriteLine($"Performance Status  :  {performanceStatus}");
 
 
 } else
 {
     
-
-//print errorMessage
+Console.WriteLine(errorMessage);
 
 }
