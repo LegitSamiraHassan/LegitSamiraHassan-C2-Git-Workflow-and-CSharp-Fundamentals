@@ -1,2 +1,6 @@
-# LegitSamiraHassan-C2-Git-Workflow-and-CSharp-Fundamentals
-Assignment repo for assignment/1-16 ([C2] Git Workflow and CSharp Fundamentals)
+# Monthly Sales Compensation Calculator
+
+Calculates a sales representative's net sales, target achievement tier, return deductions, bonus, and final monthly compensation in C#.
+
+## How to Run
+Run `dotnet run` inside the project directory.
